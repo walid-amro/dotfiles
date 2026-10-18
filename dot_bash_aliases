@@ -184,7 +184,6 @@ alias ,glg='\
   --graph \
   --topo-order \
   --decorate \
-  --all \
   --boundary \
   --date=iso \
   --abbrev-commit \
