@@ -1,0 +1,7 @@
+[".config/alacritty/themes"]
+type = "archive"
+url = "https://github.com/alacritty/alacritty-theme/archive/master.tar.gz"
+stripComponents = 1
+exact = true
+refreshPeriod = "168h"
+exclude = ["*/images", "*/images/**"]
