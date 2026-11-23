@@ -1,7 +1,9 @@
 # theme = "monokai_soda"
 # theme = "monokai_pro_spectrum"
 # theme = "gruvbox"
-theme = "gruvbox_dark_hard"
+# theme = "gruvbox_dark_hard"
+# theme = "ayu_evolve"
+theme = "ashen"
 # theme = "flexoki_dark"
 
 [editor]
