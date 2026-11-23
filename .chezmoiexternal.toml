@@ -5,3 +5,17 @@ stripComponents = 1
 exact = true
 refreshPeriod = "168h"
 exclude = ["*/images", "*/images/**"]
+
+[".config/helix/themes/repos/sgob/helix-themes"]
+type = "git-repo"
+url = "https://git.sr.ht/~sgob/helix-themes"
+refreshPeriod = "168h"
+clone.args = ["--depth", "1"]
+pull.args = ["--ff-only"]
+
+[".config/helix/themes/repos/wolf/alabaster-for-helix"]
+type = "git-repo"
+url = "https://github.com/wolf/alabaster-for-helix.git"
+refreshPeriod = "168h"
+clone.args = ["--depth", "1"]
+pull.args = ["--ff-only"]
