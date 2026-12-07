@@ -215,3 +215,13 @@ alias ,new-tmux-builds-session='\tmux new -s builds -n main'
 alias ,re='\rbenv exec'
 alias ,rebe='\rbenv exec bundle exec'
 # enfregion: Maqsam-specific
+
+with-gcp-key() {
+  local key_file="$1"
+  shift
+  GOOGLE_APPLICATION_CREDENTIALS="$key_file" \
+  CLOUDSDK_AUTH_CREDENTIAL_FILE_OVERRIDE="$key_file" \
+  "$@"
+}
+
+alias with-gcp-viewer-prod='with-gcp-key ~/viewer@maqsam-machine-learning.iam.gserviceaccount.com.json'
