@@ -171,6 +171,7 @@ count-pdf-pages () {
 }
 
 alias p='\pulumi'
+alias a='\tmux a'
 
 # region:    `,` namespaced
 
