@@ -1,15 +1,47 @@
 #!/usr/bin/bash
+#
+# quick-editor: open Helix on a new temp file in its own Alacritty window.
+#
+# Works from a GNOME keyboard shortcut or from a terminal. From a terminal it
+# returns right away instead of blocking until the window closes.
+
 title="Quick Editor"
-exec /usr/bin/alacritty -o "window.title=\"$title\"" -e /usr/bin/bash -ic '
+
+# setsid -f   Start Alacritty in a new session and return at once (-f always
+#             forks), so the window is not tied to the terminal that launched it.
+#
+# -o "window.title=..."
+#             Set the title through a config override, not --title. Alacritty
+#             ignores title escape sequences in windows started with --title,
+#             and we need them to show "(Suspended)".
+#
+# bash -ic    Run the inner script in an interactive shell. Interactive means job
+#             control is on, so Ctrl-Z in Helix stops it as a job that this shell
+#             can resume with fg, instead of leaving a frozen window.
+setsid -f /usr/bin/alacritty -o "window.title=\"$title\"" -e /usr/bin/bash -ic '
+  # $1 is the title passed in at the end of the command (see "bash $title").
   title=$1
+
+  # Change the window title with the OSC 2 escape sequence.
   set_title() { printf "\e]2;%s\a" "$1"; }
 
+  # All quick-editor temp files go to one shared directory.
   mkdir -p /tmp/quick-editor
+
+  # Open Helix. This returns when Helix quits or when it is suspended (Ctrl-Z).
   hx "$(mktemp -p /tmp/quick-editor)"
+
+  # While Helix is stopped (jobs -s lists stopped jobs), give a shell to use.
+  # When that shell exits, put Helix back in the foreground. The loop handles
+  # repeated suspends. If Helix quit normally, the loop is skipped and the
+  # window closes.
   while [ -n "$(jobs -s)" ]; do
     set_title "$title (Suspended)"
     echo "[Helix suspended: type \`exit\` or press \`Ctrl-D\` to return]"
     bash
     set_title "$title"
     fg
-  done' bash "$title"
+  done' bash "$title" >/dev/null 2>&1 </dev/null
+# The two arguments after the inner script become $0 ("bash") and $1 (the title).
+# The redirections cut Alacritty off from the launching terminal, so its log
+# output does not appear there. Helix is unaffected; it uses the new window.
