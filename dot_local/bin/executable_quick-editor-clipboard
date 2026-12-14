@@ -1,0 +1,17 @@
+#!/usr/bin/bash
+title="Quick Editor With Clipboard Contents"
+exec /usr/bin/alacritty -o "window.title=\"$title\"" -e /usr/bin/bash -ic '
+  title=$1
+  set_title() { printf "\e]2;%s\a" "$1"; }
+
+  mkdir -p /tmp/quick-editor
+  f=$(mktemp -p /tmp/quick-editor)
+  wl-paste -n > "$f" 2>/dev/null
+  hx "$f"
+  while [ -n "$(jobs -s)" ]; do
+    set_title "$title (Suspended)"
+    echo "[Helix suspended: type \`exit\` or press \`Ctrl-D\` to return]"
+    bash
+    set_title "$title"
+    fg
+  done' bash "$title"
